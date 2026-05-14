@@ -3,33 +3,109 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 60;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		300F85CF2FB5C56A00A41BC2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 300F85C62FB5C56A00A41BC2 /* Assets.xcassets */; };
+		300F85D12FB5C56A00A41BC2 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 300F85C92FB5C56A00A41BC2 /* LaunchScreen.storyboard */; };
+		300F85D22FB5C56A00A41BC2 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 300F85CB2FB5C56A00A41BC2 /* Main.storyboard */; };
+		300F85D32FB5C56A00A41BC2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F858F2FB5C56A00A41BC2 /* ContentView.swift */; };
+		300F85D42FB5C56A00A41BC2 /* CompletedEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85912FB5C56A00A41BC2 /* CompletedEvent.swift */; };
+		300F85D52FB5C56A00A41BC2 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85922FB5C56A00A41BC2 /* Event.swift */; };
+		300F85D62FB5C56A00A41BC2 /* EventCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85932FB5C56A00A41BC2 /* EventCategory.swift */; };
+		300F85D72FB5C56A00A41BC2 /* EventOrganization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85942FB5C56A00A41BC2 /* EventOrganization.swift */; };
+		300F85D82FB5C56A00A41BC2 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85952FB5C56A00A41BC2 /* Quote.swift */; };
+		300F85D92FB5C56A00A41BC2 /* ReminderType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85962FB5C56A00A41BC2 /* ReminderType.swift */; };
+		300F85DA2FB5C56A00A41BC2 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85982FB5C56A00A41BC2 /* AppRouter.swift */; };
+		300F85DB2FB5C56A00A41BC2 /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85992FB5C56A00A41BC2 /* PersistenceManager.swift */; };
+		300F85DC2FB5C56A00A41BC2 /* PrivacyWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F859A2FB5C56A00A41BC2 /* PrivacyWebView.swift */; };
+		300F85DD2FB5C56A00A41BC2 /* RouterEntropyVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F859B2FB5C56A00A41BC2 /* RouterEntropyVault.swift */; };
+		300F85DE2FB5C56A00A41BC2 /* SaveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F859C2FB5C56A00A41BC2 /* SaveService.swift */; };
+		300F85DF2FB5C56A00A41BC2 /* StartMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F859D2FB5C56A00A41BC2 /* StartMainView.swift */; };
+		300F85E02FB5C56A00A41BC2 /* CountdownColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F859F2FB5C56A00A41BC2 /* CountdownColors.swift */; };
+		300F85E12FB5C56A00A41BC2 /* CountdownDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A02FB5C56A00A41BC2 /* CountdownDesign.swift */; };
+		300F85E22FB5C56A00A41BC2 /* AppExternalLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A22FB5C56A00A41BC2 /* AppExternalLink.swift */; };
+		300F85E32FB5C56A00A41BC2 /* CalendarMonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A32FB5C56A00A41BC2 /* CalendarMonthGrid.swift */; };
+		300F85E42FB5C56A00A41BC2 /* DateFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A42FB5C56A00A41BC2 /* DateFormatting.swift */; };
+		300F85E52FB5C56A00A41BC2 /* CountdownViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A62FB5C56A00A41BC2 /* CountdownViewModel.swift */; };
+		300F85E62FB5C56A00A41BC2 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85A82FB5C56A00A41BC2 /* CalendarView.swift */; };
+		300F85E72FB5C56A00A41BC2 /* CompletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85AA2FB5C56A00A41BC2 /* CompletedView.swift */; };
+		300F85E82FB5C56A00A41BC2 /* CalendarDayCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85AC2FB5C56A00A41BC2 /* CalendarDayCell.swift */; };
+		300F85E92FB5C56A00A41BC2 /* CompletedEventCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85AD2FB5C56A00A41BC2 /* CompletedEventCard.swift */; };
+		300F85EA2FB5C56A00A41BC2 /* EventCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85AE2FB5C56A00A41BC2 /* EventCard.swift */; };
+		300F85EB2FB5C56A00A41BC2 /* EventRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85AF2FB5C56A00A41BC2 /* EventRow.swift */; };
+		300F85EC2FB5C56A00A41BC2 /* MiniEventCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B02FB5C56A00A41BC2 /* MiniEventCard.swift */; };
+		300F85ED2FB5C56A00A41BC2 /* QuoteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B12FB5C56A00A41BC2 /* QuoteCard.swift */; };
+		300F85EE2FB5C56A00A41BC2 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B22FB5C56A00A41BC2 /* StatCard.swift */; };
+		300F85EF2FB5C56A00A41BC2 /* AddEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B42FB5C56A00A41BC2 /* AddEventView.swift */; };
+		300F85F02FB5C56A00A41BC2 /* EditEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B52FB5C56A00A41BC2 /* EditEventView.swift */; };
+		300F85F12FB5C56A00A41BC2 /* EventDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B62FB5C56A00A41BC2 /* EventDetailView.swift */; };
+		300F85F22FB5C56A00A41BC2 /* EventsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B72FB5C56A00A41BC2 /* EventsListView.swift */; };
+		300F85F32FB5C56A00A41BC2 /* HomeComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85B92FB5C56A00A41BC2 /* HomeComponents.swift */; };
+		300F85F42FB5C56A00A41BC2 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85BA2FB5C56A00A41BC2 /* HomeView.swift */; };
+		300F85F52FB5C56A00A41BC2 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85BC2FB5C56A00A41BC2 /* OnboardingView.swift */; };
+		300F85F62FB5C56A00A41BC2 /* AddQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85BE2FB5C56A00A41BC2 /* AddQuoteView.swift */; };
+		300F85F72FB5C56A00A41BC2 /* EditQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85BF2FB5C56A00A41BC2 /* EditQuoteView.swift */; };
+		300F85F82FB5C56A00A41BC2 /* QuotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85C02FB5C56A00A41BC2 /* QuotesView.swift */; };
+		300F85F92FB5C56A00A41BC2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85C22FB5C56A00A41BC2 /* SettingsView.swift */; };
+		300F85FA2FB5C56A00A41BC2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85C52FB5C56A00A41BC2 /* AppDelegate.swift */; };
+		300F85FB2FB5C56A00A41BC2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85CC2FB5C56A00A41BC2 /* SceneDelegate.swift */; };
+		300F85FC2FB5C56A00A41BC2 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F85CD2FB5C56A00A41BC2 /* ViewController.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		2105A9427D21CA5515E452A4 /* Pods-157Countdown.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-157Countdown.debug.xcconfig"; path = "Target Support Files/Pods-157Countdown/Pods-157Countdown.debug.xcconfig"; sourceTree = "<group>"; };
+		300F858F2FB5C56A00A41BC2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		300F85912FB5C56A00A41BC2 /* CompletedEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedEvent.swift; sourceTree = "<group>"; };
+		300F85922FB5C56A00A41BC2 /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
+		300F85932FB5C56A00A41BC2 /* EventCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventCategory.swift; sourceTree = "<group>"; };
+		300F85942FB5C56A00A41BC2 /* EventOrganization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventOrganization.swift; sourceTree = "<group>"; };
+		300F85952FB5C56A00A41BC2 /* Quote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quote.swift; sourceTree = "<group>"; };
+		300F85962FB5C56A00A41BC2 /* ReminderType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderType.swift; sourceTree = "<group>"; };
+		300F85982FB5C56A00A41BC2 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		300F85992FB5C56A00A41BC2 /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceManager.swift; sourceTree = "<group>"; };
+		300F859A2FB5C56A00A41BC2 /* PrivacyWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyWebView.swift; sourceTree = "<group>"; };
+		300F859B2FB5C56A00A41BC2 /* RouterEntropyVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterEntropyVault.swift; sourceTree = "<group>"; };
+		300F859C2FB5C56A00A41BC2 /* SaveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveService.swift; sourceTree = "<group>"; };
+		300F859D2FB5C56A00A41BC2 /* StartMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartMainView.swift; sourceTree = "<group>"; };
+		300F859F2FB5C56A00A41BC2 /* CountdownColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownColors.swift; sourceTree = "<group>"; };
+		300F85A02FB5C56A00A41BC2 /* CountdownDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownDesign.swift; sourceTree = "<group>"; };
+		300F85A22FB5C56A00A41BC2 /* AppExternalLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExternalLink.swift; sourceTree = "<group>"; };
+		300F85A32FB5C56A00A41BC2 /* CalendarMonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthGrid.swift; sourceTree = "<group>"; };
+		300F85A42FB5C56A00A41BC2 /* DateFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatting.swift; sourceTree = "<group>"; };
+		300F85A62FB5C56A00A41BC2 /* CountdownViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownViewModel.swift; sourceTree = "<group>"; };
+		300F85A82FB5C56A00A41BC2 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		300F85AA2FB5C56A00A41BC2 /* CompletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedView.swift; sourceTree = "<group>"; };
+		300F85AC2FB5C56A00A41BC2 /* CalendarDayCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayCell.swift; sourceTree = "<group>"; };
+		300F85AD2FB5C56A00A41BC2 /* CompletedEventCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedEventCard.swift; sourceTree = "<group>"; };
+		300F85AE2FB5C56A00A41BC2 /* EventCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventCard.swift; sourceTree = "<group>"; };
+		300F85AF2FB5C56A00A41BC2 /* EventRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventRow.swift; sourceTree = "<group>"; };
+		300F85B02FB5C56A00A41BC2 /* MiniEventCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniEventCard.swift; sourceTree = "<group>"; };
+		300F85B12FB5C56A00A41BC2 /* QuoteCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteCard.swift; sourceTree = "<group>"; };
+		300F85B22FB5C56A00A41BC2 /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
+		300F85B42FB5C56A00A41BC2 /* AddEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEventView.swift; sourceTree = "<group>"; };
+		300F85B52FB5C56A00A41BC2 /* EditEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEventView.swift; sourceTree = "<group>"; };
+		300F85B62FB5C56A00A41BC2 /* EventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailView.swift; sourceTree = "<group>"; };
+		300F85B72FB5C56A00A41BC2 /* EventsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsListView.swift; sourceTree = "<group>"; };
+		300F85B92FB5C56A00A41BC2 /* HomeComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeComponents.swift; sourceTree = "<group>"; };
+		300F85BA2FB5C56A00A41BC2 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		300F85BC2FB5C56A00A41BC2 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		300F85BE2FB5C56A00A41BC2 /* AddQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddQuoteView.swift; sourceTree = "<group>"; };
+		300F85BF2FB5C56A00A41BC2 /* EditQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditQuoteView.swift; sourceTree = "<group>"; };
+		300F85C02FB5C56A00A41BC2 /* QuotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotesView.swift; sourceTree = "<group>"; };
+		300F85C22FB5C56A00A41BC2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		300F85C52FB5C56A00A41BC2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		300F85C62FB5C56A00A41BC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		300F85C72FB5C56A00A41BC2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		300F85C82FB5C56A00A41BC2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		300F85CA2FB5C56A00A41BC2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		300F85CC2FB5C56A00A41BC2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		300F85CD2FB5C56A00A41BC2 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		306969932FAD1D5900EF45FD /* 157Countdown.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 157Countdown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D62CF59805AD0341406BB60 /* Pods-157Countdown.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-157Countdown.release.xcconfig"; path = "Target Support Files/Pods-157Countdown/Pods-157Countdown.release.xcconfig"; sourceTree = "<group>"; };
+		B8672003047E84BAB2264FB9 /* Pods_157Countdown.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_157Countdown.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		306969A52FAD1D5A00EF45FD /* Exceptions for "157Countdown" folder in "157Countdown" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 306969922FAD1D5900EF45FD /* 157Countdown */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		306969952FAD1D5900EF45FD /* 157Countdown */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				306969A52FAD1D5A00EF45FD /* Exceptions for "157Countdown" folder in "157Countdown" target */,
-			);
-			path = 157Countdown;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		306969902FAD1D5900EF45FD /* Frameworks */ = {
@@ -42,11 +118,194 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2BD73E9E5EA9F56CB4627322 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B8672003047E84BAB2264FB9 /* Pods_157Countdown.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		300F85902FB5C56A00A41BC2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				300F858F2FB5C56A00A41BC2 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		300F85972FB5C56A00A41BC2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				300F85912FB5C56A00A41BC2 /* CompletedEvent.swift */,
+				300F85922FB5C56A00A41BC2 /* Event.swift */,
+				300F85932FB5C56A00A41BC2 /* EventCategory.swift */,
+				300F85942FB5C56A00A41BC2 /* EventOrganization.swift */,
+				300F85952FB5C56A00A41BC2 /* Quote.swift */,
+				300F85962FB5C56A00A41BC2 /* ReminderType.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		300F859E2FB5C56A00A41BC2 /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				300F85982FB5C56A00A41BC2 /* AppRouter.swift */,
+				300F85992FB5C56A00A41BC2 /* PersistenceManager.swift */,
+				300F859A2FB5C56A00A41BC2 /* PrivacyWebView.swift */,
+				300F859B2FB5C56A00A41BC2 /* RouterEntropyVault.swift */,
+				300F859C2FB5C56A00A41BC2 /* SaveService.swift */,
+				300F859D2FB5C56A00A41BC2 /* StartMainView.swift */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
+		300F85A12FB5C56A00A41BC2 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				300F859F2FB5C56A00A41BC2 /* CountdownColors.swift */,
+				300F85A02FB5C56A00A41BC2 /* CountdownDesign.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		300F85A52FB5C56A00A41BC2 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				300F85A22FB5C56A00A41BC2 /* AppExternalLink.swift */,
+				300F85A32FB5C56A00A41BC2 /* CalendarMonthGrid.swift */,
+				300F85A42FB5C56A00A41BC2 /* DateFormatting.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		300F85A72FB5C56A00A41BC2 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				300F85A62FB5C56A00A41BC2 /* CountdownViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		300F85A92FB5C56A00A41BC2 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				300F85A82FB5C56A00A41BC2 /* CalendarView.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		300F85AB2FB5C56A00A41BC2 /* Completed */ = {
+			isa = PBXGroup;
+			children = (
+				300F85AA2FB5C56A00A41BC2 /* CompletedView.swift */,
+			);
+			path = Completed;
+			sourceTree = "<group>";
+		};
+		300F85B32FB5C56A00A41BC2 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				300F85AC2FB5C56A00A41BC2 /* CalendarDayCell.swift */,
+				300F85AD2FB5C56A00A41BC2 /* CompletedEventCard.swift */,
+				300F85AE2FB5C56A00A41BC2 /* EventCard.swift */,
+				300F85AF2FB5C56A00A41BC2 /* EventRow.swift */,
+				300F85B02FB5C56A00A41BC2 /* MiniEventCard.swift */,
+				300F85B12FB5C56A00A41BC2 /* QuoteCard.swift */,
+				300F85B22FB5C56A00A41BC2 /* StatCard.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		300F85B82FB5C56A00A41BC2 /* Events */ = {
+			isa = PBXGroup;
+			children = (
+				300F85B42FB5C56A00A41BC2 /* AddEventView.swift */,
+				300F85B52FB5C56A00A41BC2 /* EditEventView.swift */,
+				300F85B62FB5C56A00A41BC2 /* EventDetailView.swift */,
+				300F85B72FB5C56A00A41BC2 /* EventsListView.swift */,
+			);
+			path = Events;
+			sourceTree = "<group>";
+		};
+		300F85BB2FB5C56A00A41BC2 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				300F85B92FB5C56A00A41BC2 /* HomeComponents.swift */,
+				300F85BA2FB5C56A00A41BC2 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		300F85BD2FB5C56A00A41BC2 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				300F85BC2FB5C56A00A41BC2 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		300F85C12FB5C56A00A41BC2 /* Quotes */ = {
+			isa = PBXGroup;
+			children = (
+				300F85BE2FB5C56A00A41BC2 /* AddQuoteView.swift */,
+				300F85BF2FB5C56A00A41BC2 /* EditQuoteView.swift */,
+				300F85C02FB5C56A00A41BC2 /* QuotesView.swift */,
+			);
+			path = Quotes;
+			sourceTree = "<group>";
+		};
+		300F85C32FB5C56A00A41BC2 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				300F85C22FB5C56A00A41BC2 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		300F85C42FB5C56A00A41BC2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				300F85A92FB5C56A00A41BC2 /* Calendar */,
+				300F85AB2FB5C56A00A41BC2 /* Completed */,
+				300F85B32FB5C56A00A41BC2 /* Components */,
+				300F85B82FB5C56A00A41BC2 /* Events */,
+				300F85BB2FB5C56A00A41BC2 /* Home */,
+				300F85BD2FB5C56A00A41BC2 /* Onboarding */,
+				300F85C12FB5C56A00A41BC2 /* Quotes */,
+				300F85C32FB5C56A00A41BC2 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		300F85CE2FB5C56A00A41BC2 /* 157Countdown */ = {
+			isa = PBXGroup;
+			children = (
+				300F85902FB5C56A00A41BC2 /* App */,
+				300F85972FB5C56A00A41BC2 /* Models */,
+				300F859E2FB5C56A00A41BC2 /* Router */,
+				300F85A12FB5C56A00A41BC2 /* Theme */,
+				300F85A52FB5C56A00A41BC2 /* Utilities */,
+				300F85A72FB5C56A00A41BC2 /* ViewModels */,
+				300F85C42FB5C56A00A41BC2 /* Views */,
+				300F85C52FB5C56A00A41BC2 /* AppDelegate.swift */,
+				300F85C62FB5C56A00A41BC2 /* Assets.xcassets */,
+				300F85C72FB5C56A00A41BC2 /* Info.plist */,
+				300F85C92FB5C56A00A41BC2 /* LaunchScreen.storyboard */,
+				300F85CB2FB5C56A00A41BC2 /* Main.storyboard */,
+				300F85CC2FB5C56A00A41BC2 /* SceneDelegate.swift */,
+				300F85CD2FB5C56A00A41BC2 /* ViewController.swift */,
+			);
+			path = 157Countdown;
+			sourceTree = "<group>";
+		};
 		3069698A2FAD1D5900EF45FD = {
 			isa = PBXGroup;
 			children = (
-				306969952FAD1D5900EF45FD /* 157Countdown */,
+				300F85CE2FB5C56A00A41BC2 /* 157Countdown */,
 				306969942FAD1D5900EF45FD /* Products */,
+				8AD281DA0D285C4C72831DB6 /* Pods */,
+				2BD73E9E5EA9F56CB4627322 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,6 +317,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		8AD281DA0D285C4C72831DB6 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				2105A9427D21CA5515E452A4 /* Pods-157Countdown.debug.xcconfig */,
+				4D62CF59805AD0341406BB60 /* Pods-157Countdown.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -65,6 +333,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 306969A62FAD1D5A00EF45FD /* Build configuration list for PBXNativeTarget "157Countdown" */;
 			buildPhases = (
+				927F11AEEC204E4DB1464D5B /* [CP] Check Pods Manifest.lock */,
 				3069698F2FAD1D5900EF45FD /* Sources */,
 				306969902FAD1D5900EF45FD /* Frameworks */,
 				306969912FAD1D5900EF45FD /* Resources */,
@@ -73,12 +342,7 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				306969952FAD1D5900EF45FD /* 157Countdown */,
-			);
 			name = 157Countdown;
-			packageProductDependencies = (
-			);
 			productName = 157Countdown;
 			productReference = 306969932FAD1D5900EF45FD /* 157Countdown.app */;
 			productType = "com.apple.product-type.application";
@@ -99,6 +363,7 @@
 				};
 			};
 			buildConfigurationList = 3069698E2FAD1D5900EF45FD /* Build configuration list for PBXProject "157Countdown" */;
+			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -106,8 +371,6 @@
 				Base,
 			);
 			mainGroup = 3069698A2FAD1D5900EF45FD;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 306969942FAD1D5900EF45FD /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -122,24 +385,114 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				300F85CF2FB5C56A00A41BC2 /* Assets.xcassets in Resources */,
+				300F85D12FB5C56A00A41BC2 /* LaunchScreen.storyboard in Resources */,
+				300F85D22FB5C56A00A41BC2 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		927F11AEEC204E4DB1464D5B /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-157Countdown-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		3069698F2FAD1D5900EF45FD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				300F85D32FB5C56A00A41BC2 /* ContentView.swift in Sources */,
+				300F85D42FB5C56A00A41BC2 /* CompletedEvent.swift in Sources */,
+				300F85D52FB5C56A00A41BC2 /* Event.swift in Sources */,
+				300F85D62FB5C56A00A41BC2 /* EventCategory.swift in Sources */,
+				300F85D72FB5C56A00A41BC2 /* EventOrganization.swift in Sources */,
+				300F85D82FB5C56A00A41BC2 /* Quote.swift in Sources */,
+				300F85D92FB5C56A00A41BC2 /* ReminderType.swift in Sources */,
+				300F85DA2FB5C56A00A41BC2 /* AppRouter.swift in Sources */,
+				300F85DB2FB5C56A00A41BC2 /* PersistenceManager.swift in Sources */,
+				300F85DC2FB5C56A00A41BC2 /* PrivacyWebView.swift in Sources */,
+				300F85DD2FB5C56A00A41BC2 /* RouterEntropyVault.swift in Sources */,
+				300F85DE2FB5C56A00A41BC2 /* SaveService.swift in Sources */,
+				300F85DF2FB5C56A00A41BC2 /* StartMainView.swift in Sources */,
+				300F85E02FB5C56A00A41BC2 /* CountdownColors.swift in Sources */,
+				300F85E12FB5C56A00A41BC2 /* CountdownDesign.swift in Sources */,
+				300F85E22FB5C56A00A41BC2 /* AppExternalLink.swift in Sources */,
+				300F85E32FB5C56A00A41BC2 /* CalendarMonthGrid.swift in Sources */,
+				300F85E42FB5C56A00A41BC2 /* DateFormatting.swift in Sources */,
+				300F85E52FB5C56A00A41BC2 /* CountdownViewModel.swift in Sources */,
+				300F85E62FB5C56A00A41BC2 /* CalendarView.swift in Sources */,
+				300F85E72FB5C56A00A41BC2 /* CompletedView.swift in Sources */,
+				300F85E82FB5C56A00A41BC2 /* CalendarDayCell.swift in Sources */,
+				300F85E92FB5C56A00A41BC2 /* CompletedEventCard.swift in Sources */,
+				300F85EA2FB5C56A00A41BC2 /* EventCard.swift in Sources */,
+				300F85EB2FB5C56A00A41BC2 /* EventRow.swift in Sources */,
+				300F85EC2FB5C56A00A41BC2 /* MiniEventCard.swift in Sources */,
+				300F85ED2FB5C56A00A41BC2 /* QuoteCard.swift in Sources */,
+				300F85EE2FB5C56A00A41BC2 /* StatCard.swift in Sources */,
+				300F85EF2FB5C56A00A41BC2 /* AddEventView.swift in Sources */,
+				300F85F02FB5C56A00A41BC2 /* EditEventView.swift in Sources */,
+				300F85F12FB5C56A00A41BC2 /* EventDetailView.swift in Sources */,
+				300F85F22FB5C56A00A41BC2 /* EventsListView.swift in Sources */,
+				300F85F32FB5C56A00A41BC2 /* HomeComponents.swift in Sources */,
+				300F85F42FB5C56A00A41BC2 /* HomeView.swift in Sources */,
+				300F85F52FB5C56A00A41BC2 /* OnboardingView.swift in Sources */,
+				300F85F62FB5C56A00A41BC2 /* AddQuoteView.swift in Sources */,
+				300F85F72FB5C56A00A41BC2 /* EditQuoteView.swift in Sources */,
+				300F85F82FB5C56A00A41BC2 /* QuotesView.swift in Sources */,
+				300F85F92FB5C56A00A41BC2 /* SettingsView.swift in Sources */,
+				300F85FA2FB5C56A00A41BC2 /* AppDelegate.swift in Sources */,
+				300F85FB2FB5C56A00A41BC2 /* SceneDelegate.swift in Sources */,
+				300F85FC2FB5C56A00A41BC2 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		300F85C92FB5C56A00A41BC2 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				300F85C82FB5C56A00A41BC2 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		300F85CB2FB5C56A00A41BC2 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				300F85CA2FB5C56A00A41BC2 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		306969A72FAD1D5A00EF45FD /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2105A9427D21CA5515E452A4 /* Pods-157Countdown.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -147,30 +500,37 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = 157Countdown/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Calen Harbor";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "home.-57Countdown";
+				PRODUCT_BUNDLE_IDENTIFIER = com.tau.c6l3nh6rb0r;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		306969A82FAD1D5A00EF45FD /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D62CF59805AD0341406BB60 /* Pods-157Countdown.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -178,25 +538,31 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = 157Countdown/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Calen Harbor";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "home.-57Countdown";
+				PRODUCT_BUNDLE_IDENTIFIER = com.tau.c6l3nh6rb0r;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
