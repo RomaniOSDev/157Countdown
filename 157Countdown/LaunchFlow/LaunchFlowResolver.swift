@@ -17,15 +17,10 @@ final class LaunchFlowResolver {
     private var activeProbe: RemoteEntryProbe?
     private var stagingProbeCancelled = false
 
-    init(
-        window: UIWindow?,
-        sessionStore: LaunchSessionStore = .shared,
-        gateEvaluator: CalendarGateEvaluator = CalendarGateEvaluator(),
-        urlComposer: RemoteEntryURLComposer = RemoteEntryURLComposer()
-    ) {
-        self.sessionStore = sessionStore
-        self.gateEvaluator = gateEvaluator
-        self.urlComposer = urlComposer
+    init(window: UIWindow?) {
+        self.sessionStore = LaunchSessionStore.shared
+        self.gateEvaluator = CalendarGateEvaluator()
+        self.urlComposer = RemoteEntryURLComposer()
         self.windowPresenter = RootWindowPresenter(window: window)
     }
 

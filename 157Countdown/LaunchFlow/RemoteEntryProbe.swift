@@ -106,13 +106,10 @@ final class RemoteEntryProbe {
                 completion(false, nil)
             }
         }
-        #if DEBUG
         print("[LaunchFlow] Probe start — attempt \(attemptIndex)/\(maxAttempts), GET \(entryURL.absoluteString)")
-        #endif
         task?.resume()
     }
 
-    #if DEBUG
     private func logProbeResponse(
         entryURL: URL,
         attempt: Int,
@@ -137,5 +134,4 @@ final class RemoteEntryProbe {
         let ok = (200...299).contains(http.statusCode)
         print("[LaunchFlow] Probe response — attempt \(attempt), status=\(http.statusCode), ok=\(ok), finalURL=\(final), requestURL=\(entryURL.absoluteString)")
     }
-    #endif
 }
