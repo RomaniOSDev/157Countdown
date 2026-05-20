@@ -18,7 +18,7 @@ struct EventsListView: View {
 
     @AppStorage("eventsListSort") private var sortRaw = EventListSort.dateAscending.rawValue
     @AppStorage("eventsListScope") private var scopeRaw = EventListScope.all.rawValue
-    @AppStorage("eventsCategoryFilter") private var categoryFilterRaw = ""
+    @AppStorage("eventsLabelFilter") private var labelFilterToken = "all"
 
     private var selectedSort: EventListSort {
         EventListSort(rawValue: sortRaw) ?? .dateAscending
@@ -28,15 +28,15 @@ struct EventsListView: View {
         EventListScope(rawValue: scopeRaw) ?? .all
     }
 
-    private var categoryFilter: EventCategory? {
-        categoryFilterRaw.isEmpty ? nil : EventCategory(rawValue: categoryFilterRaw)
+    private var labelFilter: EventListFilter {
+        EventListFilter(storageToken: labelFilterToken)
     }
 
     private var displayedEvents: [Event] {
         viewModel.filteredEvents(
             search: searchText,
             scope: selectedScope,
-            category: categoryFilter,
+            labelFilter: labelFilter,
             sort: selectedSort
         )
     }
@@ -67,6 +67,9 @@ struct EventsListView: View {
                             Text(headerDateString)
                                 .font(.subheadline)
                                 .foregroundStyle(.gray)
+                            Text(AppMarketingCopy.shortTagline)
+                                .font(.caption)
+                                .foregroundStyle(Color.countdownAccent.opacity(0.85))
                         }
                         .listRowInsets(EdgeInsets(top: 16, leading: 20, bottom: 8, trailing: 20))
                         .listRowBackground(Color.clear)
@@ -126,13 +129,13 @@ struct EventsListView: View {
                             .pickerStyle(.segmented)
                             .tint(.countdownAccent)
 
-                            Picker("Category", selection: Binding(
-                                get: { categoryFilterRaw.isEmpty ? "all" : categoryFilterRaw },
-                                set: { categoryFilterRaw = $0 == "all" ? "" : $0 }
-                            )) {
-                                Text("All categories").tag("all")
+                            Picker("Label", selection: $labelFilterToken) {
+                                Text("All labels").tag(EventListFilter.all.storageToken)
                                 ForEach(EventCategory.allCases, id: \.rawValue) { cat in
-                                    Text(cat.rawValue).tag(cat.rawValue)
+                                    Text(cat.rawValue).tag(EventListFilter.preset(cat).storageToken)
+                                }
+                                ForEach(viewModel.customTags) { tag in
+                                    Text(tag.name).tag(EventListFilter.custom(tag.id).storageToken)
                                 }
                             }
                             .tint(.countdownAccent)
@@ -165,10 +168,10 @@ struct EventsListView: View {
                                         ForEach(
                                             viewModel.upcomingEventsPreview(
                                                 search: searchText,
-                                                category: categoryFilter
+                                                labelFilter: labelFilter
                                             )
                                         ) { event in
-                                            EventCard(event: event)
+                                            EventCard(event: event, viewModel: viewModel)
                                                 .onTapGesture {
                                                     navPath.append(SelectedEvent(id: event.id))
                                                 }
@@ -215,7 +218,7 @@ struct EventsListView: View {
                                 Button {
                                     navPath.append(SelectedEvent(id: event.id))
                                 } label: {
-                                    EventRow(event: event)
+                                    EventRow(event: event, viewModel: viewModel)
                                 }
                                 .buttonStyle(.plain)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))

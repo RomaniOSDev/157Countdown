@@ -7,9 +7,31 @@ import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
+    @ObservedObject var viewModel: CountdownViewModel
+
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Text(AppMarketingCopy.positioningLine)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Section {
+                    NavigationLink {
+                        ManageCustomTagsView(viewModel: viewModel)
+                    } label: {
+                        Label("Custom tags", systemImage: "tag.fill")
+                            .foregroundStyle(Color.countdownAccent)
+                    }
+                } header: {
+                    Text("Personalize")
+                        .textCase(nil)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section {
                     Button {
                         rateApp()
@@ -83,6 +105,6 @@ struct SettingsView: View {
 
 #if DEBUG
 #Preview {
-    SettingsView()
+    SettingsView(viewModel: CountdownViewModel())
 }
 #endif

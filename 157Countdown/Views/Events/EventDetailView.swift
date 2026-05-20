@@ -97,16 +97,16 @@ struct EventDetailView: View {
                     .frame(width: 132, height: 132)
                     .shadow(color: Color.black.opacity(0.06), radius: 8, y: 4)
 
-                Image(systemName: event.category.icon)
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [Color.white, CountdownDesign.accentGlow],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+            Image(systemName: event.displayIcon(customTags: viewModel.customTags))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [Color.white, CountdownDesign.accentGlow],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
-                    .font(.system(size: 56))
-                    .shadow(color: Color.black.opacity(0.2), radius: 6, y: 3)
+                )
+                .font(.system(size: 56))
+                .shadow(color: Color.black.opacity(0.2), radius: 6, y: 3)
             }
 
             Text(event.title)
@@ -118,6 +118,14 @@ struct EventDetailView: View {
             Text(event.formattedDateTime)
                 .font(.headline)
                 .foregroundStyle(.secondary)
+
+            Text(event.displayLabel(customTags: viewModel.customTags))
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.countdownAccent)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Color.countdownAccent.opacity(0.1))
+                .clipShape(Capsule())
 
             if event.isPast {
                 Text(event.statusText)

@@ -54,7 +54,7 @@ struct ContentView: View {
                 }
                 .tag(4)
 
-            SettingsView()
+            SettingsView(viewModel: viewModel)
                 .tabItem {
                     Label("Settings", systemImage: "gearshape.fill")
                 }

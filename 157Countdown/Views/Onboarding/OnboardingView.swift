@@ -101,8 +101,8 @@ private enum OnboardingPage {
     static let pages: [Item] = [
         Item(
             centerSystemImage: "calendar.badge.clock",
-            title: "Count down to what matters",
-            subtitle: "Create events, see days left at a glance, and keep every important date in one calm place.",
+            title: "Your personal timeline",
+            subtitle: AppMarketingCopy.onboardingHeroSubtitle,
             heroSymbols: [
                 ("calendar", 120, -40, -30, -8),
                 ("hourglass", 88, 90, 50, 12),
@@ -112,8 +112,8 @@ private enum OnboardingPage {
         ),
         Item(
             centerSystemImage: "calendar.day.timeline.left",
-            title: "See the full picture",
-            subtitle: "Browse your timeline, open the month view, and archive what’s already behind you — all offline.",
+            title: "Label it your way",
+            subtitle: "Use built-in categories or create custom tags — work, family, hobbies — then filter your timeline by any label you add.",
             heroSymbols: [
                 ("calendar.day.timeline.left", 110, 50, -40, 5),
                 ("calendar.badge.clock", 84, -80, 60, -10),

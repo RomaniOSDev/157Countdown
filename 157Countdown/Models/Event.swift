@@ -10,6 +10,8 @@ struct Event: Identifiable, Codable, Hashable {
     var title: String
     var date: Date
     var category: EventCategory
+    /// Optional user-defined tag; takes precedence over `category` in UI and filters.
+    var customTagId: UUID?
     var notes: String?
     var location: String?
     var reminder: ReminderType

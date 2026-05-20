@@ -7,10 +7,11 @@ import SwiftUI
 
 struct MiniEventCard: View {
     let event: Event
+    var viewModel: CountdownViewModel
 
     var body: some View {
         HStack {
-            Image(systemName: event.category.icon)
+            Image(systemName: event.displayIcon(customTags: viewModel.customTags))
                 .foregroundStyle(Color.countdownAccent)
                 .font(.title3)
 

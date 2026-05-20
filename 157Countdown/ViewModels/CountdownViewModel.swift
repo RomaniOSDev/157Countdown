@@ -12,6 +12,7 @@ final class CountdownViewModel: ObservableObject {
     @Published private(set) var events: [Event] = []
     @Published private(set) var quotes: [Quote] = []
     @Published private(set) var completedEvents: [CompletedEvent] = []
+    @Published private(set) var customTags: [CustomTag] = []
 
     init() {
         loadFromUserDefaults()
@@ -67,7 +68,7 @@ final class CountdownViewModel: ObservableObject {
     func filteredEvents(
         search: String,
         scope: EventListScope,
-        category: EventCategory?,
+        labelFilter: EventListFilter,
         sort: EventListSort
     ) -> [Event] {
         var result: [Event] = events
@@ -81,8 +82,8 @@ final class CountdownViewModel: ObservableObject {
         case .favorites:
             result = result.filter(\.isFavorite)
         }
-        if let category {
-            result = result.filter { $0.category == category }
+        if labelFilter != .all {
+            result = result.filter { $0.matches(filter: labelFilter, customTags: customTags) }
         }
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
         if !query.isEmpty {
@@ -102,10 +103,10 @@ final class CountdownViewModel: ObservableObject {
     }
 
     /// Next upcoming events for the horizontal strip (not past, not today), with optional category + search.
-    func upcomingEventsPreview(search: String, category: EventCategory?) -> [Event] {
+    func upcomingEventsPreview(search: String, labelFilter: EventListFilter) -> [Event] {
         var result = events.filter { !$0.isPast && !$0.isToday }
-        if let category {
-            result = result.filter { $0.category == category }
+        if labelFilter != .all {
+            result = result.filter { $0.matches(filter: labelFilter, customTags: customTags) }
         }
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
         if !query.isEmpty {
@@ -185,6 +186,7 @@ final class CountdownViewModel: ObservableObject {
             title: completed.title,
             date: completed.date,
             category: .other,
+            customTagId: nil,
             notes: completed.notes,
             location: nil,
             reminder: .none,
@@ -219,12 +221,40 @@ final class CountdownViewModel: ObservableObject {
         saveToUserDefaults()
     }
 
+    func addCustomTag(name: String, icon: String = "tag.fill") -> CustomTag? {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        let tag = CustomTag(name: trimmed, icon: icon)
+        customTags.append(tag)
+        saveToUserDefaults()
+        return tag
+    }
+
+    func updateCustomTag(_ tag: CustomTag) {
+        guard let index = customTags.firstIndex(where: { $0.id == tag.id }) else { return }
+        customTags[index] = tag
+        saveToUserDefaults()
+    }
+
+    func deleteCustomTag(_ tag: CustomTag) {
+        customTags.removeAll { $0.id == tag.id }
+        for index in events.indices where events[index].customTagId == tag.id {
+            events[index].customTagId = nil
+        }
+        saveToUserDefaults()
+    }
+
+    func tag(by id: UUID) -> CustomTag? {
+        customTags.first { $0.id == id }
+    }
+
     func duplicateEvent(_ event: Event) {
         let newEvent = Event(
             id: UUID(),
             title: "\(event.title) (copy)",
             date: event.date,
             category: event.category,
+            customTagId: event.customTagId,
             notes: event.notes,
             location: event.location,
             reminder: event.reminder,
@@ -309,6 +339,7 @@ final class CountdownViewModel: ObservableObject {
     private let eventsKey = "countdown_events"
     private let quotesKey = "countdown_quotes"
     private let completedKey = "countdown_completed"
+    private let customTagsKey = "countdown_custom_tags"
 
     func saveToUserDefaults() {
         if let encoded = try? JSONEncoder().encode(events) {
@@ -320,12 +351,20 @@ final class CountdownViewModel: ObservableObject {
         if let encoded = try? JSONEncoder().encode(completedEvents) {
             UserDefaults.standard.set(encoded, forKey: completedKey)
         }
+        if let encoded = try? JSONEncoder().encode(customTags) {
+            UserDefaults.standard.set(encoded, forKey: customTagsKey)
+        }
     }
 
     func loadFromUserDefaults() {
         if let data = UserDefaults.standard.data(forKey: eventsKey),
            let decoded = try? JSONDecoder().decode([Event].self, from: data) {
             events = decoded
+        }
+
+        if let data = UserDefaults.standard.data(forKey: customTagsKey),
+           let decoded = try? JSONDecoder().decode([CustomTag].self, from: data) {
+            customTags = decoded
         }
 
         if let data = UserDefaults.standard.data(forKey: quotesKey),
@@ -350,6 +389,7 @@ final class CountdownViewModel: ObservableObject {
             title: "New Year's Day",
             date: Calendar.current.date(from: DateComponents(year: nextYear, month: 1, day: 1)) ?? Date(),
             category: .holiday,
+            customTagId: nil,
             notes: "Family gathering",
             location: "Home",
             reminder: .weekBefore,
@@ -364,6 +404,7 @@ final class CountdownViewModel: ObservableObject {
             title: "Birthday",
             date: Calendar.current.date(byAdding: .day, value: 25, to: Date()) ?? Date(),
             category: .birthday,
+            customTagId: nil,
             notes: "Gift is ready",
             location: "Restaurant",
             reminder: .dayBefore,
@@ -373,11 +414,16 @@ final class CountdownViewModel: ObservableObject {
             createdAt: Date()
         )
 
+        let workTag = CustomTag(name: "Side project", icon: "briefcase.fill")
+        let familyTag = CustomTag(name: "Family", icon: "figure.2.and.child.holdinghands")
+        customTags = [workTag, familyTag]
+
         let event3 = Event(
             id: UUID(),
             title: "Vacation",
             date: Calendar.current.date(byAdding: .day, value: 45, to: Date()) ?? Date(),
             category: .vacation,
+            customTagId: familyTag.id,
             notes: "Tickets booked",
             location: "Beach",
             reminder: .monthBefore,
@@ -387,7 +433,22 @@ final class CountdownViewModel: ObservableObject {
             createdAt: Date()
         )
 
-        events = [event1, event2, event3]
+        let event4 = Event(
+            id: UUID(),
+            title: "Product launch",
+            date: Calendar.current.date(byAdding: .day, value: 12, to: Date()) ?? Date(),
+            category: .deadline,
+            customTagId: workTag.id,
+            notes: nil,
+            location: nil,
+            reminder: .weekBefore,
+            customReminderDays: nil,
+            imageName: nil,
+            isFavorite: false,
+            createdAt: Date()
+        )
+
+        events = [event1, event2, event3, event4]
 
         let quote1 = Quote(id: UUID(), text: "Every day is a new opportunity.", author: "Unknown", isFavorite: true)
         let quote2 = Quote(id: UUID(), text: "Happiness is a way of life, not a destination.", author: "Unknown", isFavorite: false)

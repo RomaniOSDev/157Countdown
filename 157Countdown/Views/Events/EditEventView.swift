@@ -13,6 +13,8 @@ struct EditEventView: View {
     @State private var titleText: String
     @State private var date: Date
     @State private var category: EventCategory
+    @State private var customTagId: UUID?
+    @State private var labelChoice: EventLabelChoice
     @State private var location: String
     @State private var notes: String
     @State private var reminderType: ReminderType
@@ -25,6 +27,8 @@ struct EditEventView: View {
         _titleText = State(initialValue: event.title)
         _date = State(initialValue: event.date)
         _category = State(initialValue: event.category)
+        _customTagId = State(initialValue: event.customTagId)
+        _labelChoice = State(initialValue: EventLabelPicker.choice(from: event))
         _location = State(initialValue: event.location ?? "")
         _notes = State(initialValue: event.notes ?? "")
         _reminderType = State(initialValue: event.reminder)
@@ -56,14 +60,12 @@ struct EditEventView: View {
 
                     DatePicker("Date & time", selection: $date, displayedComponents: [.date, .hourAndMinute])
                         .tint(.countdownAccent)
-
-                    Picker("Category", selection: $category) {
-                        ForEach(EventCategory.allCases, id: \.self) { cat in
-                            Label(cat.rawValue, systemImage: cat.icon).tag(cat)
-                        }
-                    }
-                    .tint(.countdownAccent)
                 }
+
+                EventLabelPicker(viewModel: viewModel, choice: $labelChoice)
+                    .onChange(of: labelChoice) { newValue in
+                        EventLabelPicker.apply(choice: newValue, to: &category, customTagId: &customTagId)
+                    }
 
                 Section {
                     TextField("Place", text: $location)
@@ -133,11 +135,13 @@ struct EditEventView: View {
     }
 
     private func save() {
+        EventLabelPicker.apply(choice: labelChoice, to: &category, customTagId: &customTagId)
         let updated = Event(
             id: event.id,
             title: trimmedTitle,
             date: date,
             category: category,
+            customTagId: customTagId,
             notes: trimmedNotes,
             location: trimmedLocation,
             reminder: reminderType,

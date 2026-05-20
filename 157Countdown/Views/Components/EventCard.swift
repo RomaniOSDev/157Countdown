@@ -7,6 +7,7 @@ import SwiftUI
 
 struct EventCard: View {
     let event: Event
+    @ObservedObject var viewModel: CountdownViewModel
 
     private var dayLabel: String {
         let n = abs(event.daysLeft)
@@ -17,7 +18,7 @@ struct EventCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: event.category.icon)
+                Image(systemName: event.displayIcon(customTags: viewModel.customTags))
                     .foregroundStyle(Color.countdownAccent)
                     .font(.title2)
                     .symbolRenderingMode(.hierarchical)

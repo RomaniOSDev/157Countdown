@@ -7,6 +7,7 @@ import SwiftUI
 
 struct EventRow: View {
     let event: Event
+    @ObservedObject var viewModel: CountdownViewModel
 
     var body: some View {
         HStack {
@@ -25,7 +26,7 @@ struct EventRow: View {
                     )
                     .frame(width: 44, height: 44)
 
-                Image(systemName: event.category.icon)
+                Image(systemName: event.displayIcon(customTags: viewModel.customTags))
                     .foregroundStyle(Color.countdownAccent)
                     .font(.body)
             }
@@ -34,6 +35,10 @@ struct EventRow: View {
                 Text(event.title)
                     .foregroundStyle(.black)
                     .font(.headline)
+
+                Text(event.displayLabel(customTags: viewModel.customTags))
+                    .font(.caption2)
+                    .foregroundStyle(Color.countdownAccent.opacity(0.9))
 
                 Text(event.formattedDate)
                     .font(.caption)

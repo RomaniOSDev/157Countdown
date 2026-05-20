@@ -12,6 +12,8 @@ struct AddEventView: View {
     @State private var titleText = ""
     @State private var date = Date()
     @State private var category: EventCategory = .other
+    @State private var customTagId: UUID?
+    @State private var labelChoice: EventLabelChoice = .preset(.other)
     @State private var location = ""
     @State private var notes = ""
     @State private var reminderType: ReminderType = .none
@@ -42,14 +44,12 @@ struct AddEventView: View {
 
                     DatePicker("Date & time", selection: $date, displayedComponents: [.date, .hourAndMinute])
                         .tint(.countdownAccent)
-
-                    Picker("Category", selection: $category) {
-                        ForEach(EventCategory.allCases, id: \.self) { cat in
-                            Label(cat.rawValue, systemImage: cat.icon).tag(cat)
-                        }
-                    }
-                    .tint(.countdownAccent)
                 }
+
+                EventLabelPicker(viewModel: viewModel, choice: $labelChoice)
+                    .onChange(of: labelChoice) { newValue in
+                        EventLabelPicker.apply(choice: newValue, to: &category, customTagId: &customTagId)
+                    }
 
                 Section {
                     TextField("Place", text: $location)
@@ -119,11 +119,13 @@ struct AddEventView: View {
     }
 
     private func save() {
+        EventLabelPicker.apply(choice: labelChoice, to: &category, customTagId: &customTagId)
         let event = Event(
             id: UUID(),
             title: trimmedTitle,
             date: date,
             category: category,
+            customTagId: customTagId,
             notes: trimmedNotes,
             location: trimmedLocation,
             reminder: reminderType,

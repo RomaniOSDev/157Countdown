@@ -135,7 +135,7 @@ struct CalendarView: View {
                     .padding(.horizontal)
 
                 ForEach(viewModel.eventsOnDate(selectedDate)) { event in
-                    MiniEventCard(event: event)
+                    MiniEventCard(event: event, viewModel: viewModel)
                         .onTapGesture {
                             navPath.append(SelectedEventNav(id: event.id))
                         }

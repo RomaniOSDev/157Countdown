@@ -205,11 +205,11 @@ struct HomeView: View {
             HomeWidgetShell(
                 title: "Next on your calendar",
                 subtitle: event.formattedDateTime,
-                systemImage: event.category.icon,
+                systemImage: event.displayIcon(customTags: viewModel.customTags),
                 accentInside: true
             ) {
                 HStack(alignment: .center, spacing: 16) {
-                    HomeAccentOrb(systemImage: event.category.icon)
+                    HomeAccentOrb(systemImage: event.displayIcon(customTags: viewModel.customTags))
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text(event.title)
@@ -342,7 +342,7 @@ struct HomeView: View {
 
     private func todayCard(_ event: Event) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: event.category.icon)
+            Image(systemName: event.displayIcon(customTags: viewModel.customTags))
                 .font(.title2)
                 .foregroundStyle(Color.countdownAccent)
                 .frame(width: 44, height: 44)
@@ -377,7 +377,7 @@ struct HomeView: View {
                 ForEach(viewModel.eventsThisWeek.prefix(4)) { event in
                     NavigationLink(value: event.id) {
                         HStack(spacing: 12) {
-                            Image(systemName: event.category.icon)
+                            Image(systemName: event.displayIcon(customTags: viewModel.customTags))
                                 .foregroundStyle(Color.countdownAccent)
                                 .frame(width: 36, height: 36)
                                 .background(Color.countdownAccent.opacity(0.12))
